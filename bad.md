@@ -36,7 +36,7 @@
 | @ctrl/qbittorrent                                     | 9.7.1, 9.7.2                                                                                           |
 | @ctrl/react-adsense                                   | 2.0.1, 2.0.2                                                                                           |
 | @ctrl/shared-torrent                                  | 6.3.1, 6.3.2                                                                                           |
-| @ctrl/tinycolor                                       | 4.1.1, 4.1.2, 4.2.0                                                                                    |
+| @ctrl/tinycolor                                       | 4.1.1, 4.1.2                                                                                           |
 | @ctrl/torrent-file                                    | 4.1.1, 4.1.2                                                                                           |
 | @ctrl/transmission                                    | 7.3.1                                                                                                  |
 | @ctrl/ts-base32                                       | 4.0.1, 4.0.2                                                                                           |
