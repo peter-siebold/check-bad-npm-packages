@@ -1,0 +1,13 @@
+[project]
+name = "check-packages"
+version = "0.1.0"
+description = "Scan npm projects for compromised package versions"
+requires-python = ">=3.9"
+
+dependencies = ["pyyaml>=6.0"]
+
+[project.scripts]
+check-packages = "check_packages.cli:main"
+
+[tool.uv]
+package = true

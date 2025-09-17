@@ -15,6 +15,7 @@ Options:
     --skip-file: File with directories to skip (one per line, # for comments)
     --no-default-skip: Disable default skip list (only use --skip if provided)
     --lockfile-only: Only read package-lock.json files (never run npm ls)
+    --input-format: Format of the compromised package list (list, flex, markdown, yaml). Default is list.
 Description:
     This script recursively scans npm projects starting from the specified root directory.
     It looks for package.json files and checks installed versions of packages listed in the
@@ -47,6 +48,7 @@ Notes:
 import argparse
 import csv
 import json
+import yaml
 import os
 import subprocess
 import sys
@@ -54,6 +56,85 @@ from collections import defaultdict
 from typing import Dict, List, Set
 
 
+# Parse different input formats for compromised packages
+def parse_list(path: str) -> Dict[str, Set[str]]:
+    """Format: one package@version per line."""
+    compromised = defaultdict(set)
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.split("#", 1)[0].strip()
+            if not line or "@" not in line:
+                continue
+            name, ver = line.rsplit("@", 1)
+            compromised[name].add(ver)
+    return dict(compromised)
+
+
+def parse_flex(path: str) -> Dict[str, Set[str]]:
+    """Format: package version1 version2 OR package version1,version2."""
+    compromised = defaultdict(set)
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.split("#", 1)[0].strip()
+            if not line:
+                continue
+            parts = line.replace(",", " ").split()
+            if len(parts) < 2:
+                continue
+            pkg, versions = parts[0], parts[1:]
+            for v in versions:
+                compromised[pkg].add(v)
+    return dict(compromised)
+
+
+def parse_markdown(path: str) -> Dict[str, Set[str]]:
+    """Format: markdown table with columns Package | Versions."""
+    compromised = defaultdict(set)
+    with open(path, encoding="utf-8") as f:
+        lines = [l.strip() for l in f if l.strip()]
+    for line in lines:
+        if line.startswith("| Package"):
+            continue
+        if line.startswith("| ---"):
+            continue
+        if not line.startswith("|"):
+            continue
+        cols = [c.strip() for c in line.strip("|").split("|")]
+        if len(cols) < 2:
+            continue
+        pkg, vers = cols[0], cols[1]
+        for v in vers.replace(",", " ").split():
+            compromised[pkg].add(v)
+    return dict(compromised)
+
+
+def parse_yaml(path: str) -> Dict[str, Set[str]]:
+    compromised = defaultdict(set)
+    with open(path, encoding="utf-8") as f:
+        data = yaml.safe_load(f)
+    if isinstance(data, dict):
+        for pkg, vers in data.items():
+            if isinstance(vers, (list, set, tuple)):
+                compromised[pkg].update(str(v) for v in vers)
+            else:
+                compromised[pkg].add(str(vers))
+    return dict(compromised)
+
+
+def read_compromised(path: str, fmt: str) -> Dict[str, Set[str]]:
+    if fmt == "list":
+        return parse_list(path)
+    elif fmt == "flex":
+        return parse_flex(path)
+    elif fmt == "markdown":
+        return parse_markdown(path)
+    elif fmt == "yaml":
+        return parse_yaml(path)
+    else:
+        raise ValueError(f"Unsupported input format: {fmt}")
+
+
+# Scan skip list
 def read_skip_file(path: str) -> Set[str]:
     """Read skip directories from file, one per line, ignoring comments."""
     skips: Set[str] = set()
@@ -65,19 +146,7 @@ def read_skip_file(path: str) -> Set[str]:
     return skips
 
 
-def read_compromised(path: str) -> Dict[str, Set[str]]:
-    """Read list of compromised packages from file into dict {name: {versions}}."""
-    compromised: Dict[str, Set[str]] = defaultdict(set)
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.split("#", 1)[0].strip()
-            if not line:
-                continue
-            if "@" not in line:
-                continue
-            name, ver = line.rsplit("@", 1)
-            compromised[name].add(ver)
-    return dict(compromised)
+# Scan compromised packages files
 
 
 def npm_ls_versions(proj_dir: str, pkg: str) -> List[str]:
@@ -174,6 +243,12 @@ def main():
         action="store_true",
         help="Only read package-lock.json files (never run npm ls)",
     )
+    parser.add_argument(
+        "--input-format",
+        choices=["list", "flex", "markdown", "yaml"],
+        default="list",
+        help="Format of the compromised package list (default: list)",
+    )
 
     args = parser.parse_args()
 
@@ -191,7 +266,8 @@ def main():
     if args.skip_file:
         skip_dirs.update(read_skip_file(args.skip_file))
 
-    compromised = read_compromised(args.packages)
+    compromised = read_compromised(args.packages, args.input_format)
+
     total_warnings = 0
     results = []
 
