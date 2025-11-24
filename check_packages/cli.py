@@ -2,10 +2,11 @@
 """
 check-packages.py
 
-Scan npm projects for specific package versions and warn if compromised versions are found.
+Scan npm/pnpm projects for specific package versions and warn if compromised versions are found.
 
 Usage:
     ./check-packages.py --root /Development --packages list.txt --outfile /tmp/versions.log [--format text|json|csv] [--skip dir1,dir2] [--no-default-skip] [--lockfile-only]
+
 Options:
     --root: Root directory to scan (required)
     --packages: File with compromised packages list (required)
@@ -14,10 +15,16 @@ Options:
     --skip: Comma-separated list of additional directories to skip (extends defaults)
     --skip-file: File with directories to skip (one per line, # for comments)
     --no-default-skip: Disable default skip list (only use --skip if provided)
-    --lockfile-only: Only read package-lock.json files (never run npm ls)
+    --lockfile-only: Only read lock files (never run npm ls)
     --input-format: Format of the compromised package list (list, flex, markdown, yaml). Default is list.
+    --package-manager: Which package manager data to use:
+        auto (default): use npm; if pnpm-lock.yaml exists under --root, also use pnpm
+        npm:            npm only (npm ls + package-lock.json)
+        pnpm:           pnpm only (pnpm-lock.yaml; error if not found)
+        both:           always use both npm and pnpm mechanisms
+
 Description:
-    This script recursively scans npm projects starting from the specified root directory.
+    This script recursively scans npm/pnpm projects starting from the specified root directory.
     It looks for package.json files and checks installed versions of packages listed in the
     compromised packages file. If any compromised versions are found, it logs warnings.
 
@@ -29,20 +36,37 @@ Description:
     certain directories during the scan.
     By default, the script skips common directories like node_modules, .next, .venv, .git, dist, and build.
     Use --no-default-skip to disable this behavior and only skip directories specified with --skip.
-    The --lockfile-only option restricts the scan to only read package-lock.json files, avoiding
-    the potentially slow `npm ls` command.
+
+    For npm, the script can use both `npm ls` and package-lock.json:
+        - `npm ls` is used to discover installed versions (including nested dependencies).
+        - package-lock.json (v1/v2/v3) is used as a fallback when `npm ls` is not available
+          or when --lockfile-only is specified.
+
+    For pnpm, the script reads pnpm-lock.yaml at the workspace root:
+        - Each importer (workspace package) is mapped to its direct dependencies.
+        - When scanning a project directory, its path relative to the workspace root is matched
+          to the corresponding importer; the direct dependency versions for that importer are used.
+        - Currently only direct dependencies from the lockfile are checked; transitive dependencies
+          are not fully traversed.
+
+    The --lockfile-only option restricts the scan to only read lock files (package-lock.json and/or
+    pnpm-lock.yaml), avoiding the potentially slow `npm ls` command.
+
 Examples:
     ./check-packages.py --root /Development --packages compromised.txt --outfile /tmp/report.txt
     ./check-packages.py --root /Projects --packages compromised.txt --outfile /tmp/report.json --format json --skip dist,build
     ./check-packages.py --root /Projects --packages compromised.txt --outfile /tmp/report.json --format json --skip-file skiplist.txt
     ./check-packages.py --root /Apps --packages compromised.txt --outfile /tmp/report.csv --format csv --no-default-skip --skip temp
     ./check-packages.py --root /MyProjects --packages compromised.txt --outfile /tmp/report.txt --lockfile-only
+    ./check-packages.py --root /MyPnpmWorkspace --packages compromised.md --input-format markdown --outfile /tmp/report.txt --package-manager pnpm
+
 Notes:
     - Ensure you have Python 3 installed.
-    - The script requires npm to be installed and accessible in the system PATH.
+    - For npm scanning, the script requires npm to be installed and accessible in the system PATH.
     - Running `npm ls` can be slow for large projects; consider using --lockfile-only for faster scans.
     - The script handles both npm v1 (nested dependencies) and npm v2/v3 (flat dependencies) lockfile formats.
-    - Exit code is 0 if no compromised versions are found, 1 if any are found.
+    - For pnpm workspaces, set --root to the workspace root where pnpm-lock.yaml lives.
+    - Exit code is 0 if no compromised versions are found, 1 if any are found, 2 for some fatal configuration errors.
 """
 
 import argparse
@@ -157,7 +181,7 @@ def npm_ls_versions(proj_dir: str, pkg: str) -> List[str]:
             stderr=subprocess.DEVNULL,
         )
         data = json.loads(out)
-    except (subprocess.CalledProcessError, json.JSONDecodeError):
+    except (subprocess.CalledProcessError, json.JSONDecodeError, FileNotFoundError):
         return []
 
     versions: Set[str] = set()
@@ -167,9 +191,11 @@ def npm_ls_versions(proj_dir: str, pkg: str) -> List[str]:
         if pkg in deps and "version" in deps[pkg]:
             versions.add(deps[pkg]["version"])
         for child in deps.values():
-            collect(child)
+            if isinstance(child, dict):
+                collect(child)
 
-    collect(data)
+    if isinstance(data, dict):
+        collect(data)
     return sorted(versions)
 
 
@@ -202,17 +228,210 @@ def lockfile_versions(proj_dir: str, pkg: str) -> List[str]:
         if pkg in deps and "version" in deps[pkg]:
             versions.add(deps[pkg]["version"])
         for child in deps.values():
-            collect(child)
+            if isinstance(child, dict):
+                collect(child)
 
-    if "dependencies" in data:
+    if "dependencies" in data and isinstance(data["dependencies"], dict):
         collect(data)
 
     return sorted(versions)
 
 
+def load_pnpm_importer_versions(lock_path: str) -> Dict[str, Dict[str, Set[str]]]:
+    """
+    Parse pnpm-lock.yaml and build:
+        importer_key -> { package_name -> {versions} }
+
+    Supports:
+      - Older format: dependencies: { foo: "1.0.0_@peer@1.0.0" }
+      - Newer format: dependencies: { foo: { specifier: "^1.0.0", version: "1.0.0" } }
+    """
+    with open(lock_path, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+
+    importer_versions: Dict[str, Dict[str, Set[str]]] = defaultdict(
+        lambda: defaultdict(set)
+    )
+
+    importers_section = data.get("importers")
+    if isinstance(importers_section, dict) and importers_section:
+        importers = importers_section
+    else:
+        # Treat single-project lockfile as importer "."
+        importers = {".": data}
+
+    for importer_key, importer_data in importers.items():
+        if not isinstance(importer_data, dict):
+            continue
+        for section in ("dependencies", "devDependencies", "optionalDependencies"):
+            deps = importer_data.get(section, {})
+            if not isinstance(deps, dict):
+                continue
+            for pkg_name, entry in deps.items():
+                if isinstance(entry, str):
+                    if entry.startswith("link:") or entry.startswith("file:"):
+                        # workspace/file links; linked project has its own importer entry
+                        continue
+                    base_ver = _extract_base_version(entry)
+                    if base_ver:
+                        importer_versions[importer_key][pkg_name].add(base_ver)
+                elif isinstance(entry, dict):
+                    ver = entry.get("version")
+                    if not ver:
+                        continue
+                    base_ver = _extract_base_version(ver)
+                    if base_ver:
+                        importer_versions[importer_key][pkg_name].add(base_ver)
+
+    return {imp: dict(pkgs) for imp, pkgs in importer_versions.items()}
+
+
+# ------------------------------
+# pnpm helpers
+# ------------------------------
+
+
+def _extract_base_version(ver: str) -> str:
+    """
+    Strip peer/context suffixes like:
+      "1.0.0_@scope+peer@2.0.0" or "1.0.0(date-fns@4.1.0)(moment@2.30.1)".
+    We want the plain version "1.0.0".
+    """
+    if not isinstance(ver, str):
+        ver = str(ver)
+    ver = ver.split("_", 1)[0]
+    ver = ver.split("(", 1)[0]
+    return ver
+
+
+def load_pnpm_lock_data(lock_path: str):
+    """Load pnpm-lock.yaml once and return the parsed data."""
+    with open(lock_path, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+    return data
+
+
+def build_pnpm_importer_versions(lock_data) -> Dict[str, Dict[str, Set[str]]]:
+    """
+    Build importer -> { package_name -> {versions} } from pnpm lock data.
+
+    Only uses importer-level dependencies (direct deps):
+      importers:
+        apps/web-ui:
+          dependencies:
+            antd:
+              specifier: ^5.27.6
+              version: 5.27.6(date-fns@4.1.0)(moment@2.30.1)
+    """
+    importer_versions: Dict[str, Dict[str, Set[str]]] = defaultdict(
+        lambda: defaultdict(set)
+    )
+    importers_section = (
+        lock_data.get("importers") if isinstance(lock_data, dict) else None
+    )
+
+    if isinstance(importers_section, dict) and importers_section:
+        importers = importers_section
+    else:
+        # Single-project lockfile: treat whole file as importer "."
+        importers = {".": lock_data}
+
+    for importer_key, importer_data in importers.items():
+        if not isinstance(importer_data, dict):
+            continue
+        for section in ("dependencies", "devDependencies", "optionalDependencies"):
+            deps = importer_data.get(section, {})
+            if not isinstance(deps, dict):
+                continue
+            for pkg_name, entry in deps.items():
+                if isinstance(entry, str):
+                    # link/file deps don't give us a concrete version here
+                    if entry.startswith("link:") or entry.startswith("file:"):
+                        continue
+                    base_ver = _extract_base_version(entry)
+                    if base_ver:
+                        importer_versions[importer_key][pkg_name].add(base_ver)
+                elif isinstance(entry, dict):
+                    ver = entry.get("version")
+                    if not ver:
+                        continue
+                    base_ver = _extract_base_version(ver)
+                    if base_ver:
+                        importer_versions[importer_key][pkg_name].add(base_ver)
+
+    # Convert inner sets to plain dicts of sets
+    return {imp: dict(pkgs) for imp, pkgs in importer_versions.items()}
+
+
+def pnpm_lockfile_versions_for_project(
+    workspace_root: str,
+    proj_dir: str,
+    pkg: str,
+    pnpm_importer_versions: Dict[str, Dict[str, Set[str]]],
+) -> List[str]:
+    """
+    Importer-aware lookup: which versions of `pkg` are direct deps
+    of the importer corresponding to this project path?
+    """
+    if not pnpm_importer_versions:
+        return []
+
+    rel = os.path.relpath(proj_dir, workspace_root)
+    if rel == ".":
+        importer_key = "."
+    else:
+        importer_key = rel.replace("\\", "/")
+
+    versions: Set[str] = set()
+
+    if importer_key in pnpm_importer_versions:
+        versions.update(pnpm_importer_versions[importer_key].get(pkg, set()))
+
+    # Fallback for simple setups where only "." importer is used
+    if not versions and "." in pnpm_importer_versions:
+        versions.update(pnpm_importer_versions["."].get(pkg, set()))
+
+    return sorted(versions)
+
+
+def pnpm_global_versions_for_pkg(lock_data, pkg: str) -> Set[str]:
+    """
+    Global lookup: any occurrence of `pkg@X.Y.Z` in the "packages" section.
+
+    This catches transitive deps like:
+
+        packages:
+          moment@2.30.1:
+            resolution: ...
+
+          antd@5.27.6(date-fns@4.1.0)(moment@2.30.1)(...):
+
+    We only inspect the *keys* and look for the pattern "{pkg}@{version}".
+    """
+    versions: Set[str] = set()
+    packages = lock_data.get("packages") if isinstance(lock_data, dict) else None
+    if not isinstance(packages, dict):
+        return versions
+
+    needle = pkg + "@"
+
+    for key in packages.keys():
+        if not isinstance(key, str):
+            continue
+        if needle in key:
+            # Take everything after "<pkg>@" and clean it up
+            pos = key.find(needle)
+            v = key[pos + len(needle) :]
+            v = _extract_base_version(v)
+            if v:
+                versions.add(v)
+
+    return versions
+
+
 def main():
     parser = argparse.ArgumentParser(
-        description="Check for compromised npm package versions."
+        description="Check for compromised npm/pnpm package versions."
     )
     parser.add_argument("--root", required=True, help="Root directory to scan")
     parser.add_argument(
@@ -241,13 +460,23 @@ def main():
     parser.add_argument(
         "--lockfile-only",
         action="store_true",
-        help="Only read package-lock.json files (never run npm ls)",
+        help="Only read lock files (never run npm ls)",
     )
     parser.add_argument(
         "--input-format",
         choices=["list", "flex", "markdown", "yaml"],
         default="list",
         help="Format of the compromised package list (default: list)",
+    )
+    parser.add_argument(
+        "--package-manager",
+        choices=["auto", "npm", "pnpm", "both"],
+        default="auto",
+        help=(
+            "Which package manager data to use: "
+            "auto (default, detect pnpm and use npm too), "
+            "npm (npm only), pnpm (pnpm only), both (try all)"
+        ),
     )
 
     args = parser.parse_args()
@@ -268,6 +497,41 @@ def main():
 
     compromised = read_compromised(args.packages, args.input_format)
 
+    pm = args.package_manager
+    pnpm_lock_path_yaml = os.path.join(args.root, "pnpm-lock.yaml")
+
+    # Decide which mechanisms to use
+    use_npm = pm in ("npm", "both", "auto")
+    use_pnpm = pm in ("pnpm", "both", "auto")
+
+    pnpm_lock_data = None
+    pnpm_importer_versions: Dict[str, Dict[str, Set[str]]] = {}
+
+    if use_pnpm:
+        if os.path.exists(pnpm_lock_path_yaml):
+            try:
+                pnpm_lock_data = load_pnpm_lock_data(pnpm_lock_path_yaml)
+                pnpm_importer_versions = build_pnpm_importer_versions(pnpm_lock_data)
+                print(f"Detected pnpm lockfile at {pnpm_lock_path_yaml}")
+            except Exception as e:
+                print(f"Warning: failed to parse pnpm-lock.yaml: {e}", file=sys.stderr)
+                if pm == "pnpm":
+                    print(
+                        "Fatal: --package-manager pnpm but pnpm-lock.yaml could not be parsed.",
+                        file=sys.stderr,
+                    )
+                    sys.exit(2)
+                else:
+                    use_pnpm = False
+        else:
+            msg = f"pnpm-lock.yaml not found under root: {args.root}"
+            if pm == "pnpm":
+                print(f"Fatal: --package-manager pnpm but {msg}", file=sys.stderr)
+                sys.exit(2)
+            else:
+                print(f"Note: {msg}. pnpm data will not be used.", file=sys.stderr)
+                use_pnpm = False
+
     total_warnings = 0
     results = []
 
@@ -282,11 +546,33 @@ def main():
         print(f"Scanning project: {proj_dir}")
 
         for pkg, badvers in compromised.items():
-            versions = []
-            if not args.lockfile_only:
-                versions = npm_ls_versions(proj_dir, pkg)
-            if not versions:
-                versions = lockfile_versions(proj_dir, pkg)
+            versions_set: Set[str] = set()
+
+            # npm-based detection
+            if use_npm and not args.lockfile_only:
+                versions_set.update(npm_ls_versions(proj_dir, pkg))
+
+            if use_npm:
+                versions_set.update(lockfile_versions(proj_dir, pkg))
+
+            # pnpm-based detection (direct deps)
+            if use_pnpm and pnpm_importer_versions:
+                versions_set.update(
+                    pnpm_lockfile_versions_for_project(
+                        workspace_root=args.root,
+                        proj_dir=proj_dir,
+                        pkg=pkg,
+                        pnpm_importer_versions=pnpm_importer_versions,
+                    )
+                )
+
+            # pnpm-based detection (global/transitive fallback)
+            if use_pnpm and pnpm_lock_data is not None and not versions_set:
+                # If we didn't see the package as a direct dep of this importer,
+                # fall back to "anywhere in the lockfile".
+                versions_set.update(pnpm_global_versions_for_pkg(pnpm_lock_data, pkg))
+
+            versions = sorted(versions_set)
 
             for v in versions:
                 compromised_flag = v in badvers
