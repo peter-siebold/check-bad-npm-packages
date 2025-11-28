@@ -78,6 +78,7 @@ import subprocess
 import sys
 from collections import defaultdict
 from typing import Dict, List, Set
+from check_packages.hulud_detector import detect_all_hulud
 
 
 # Parse different input formats for compromised packages
@@ -544,6 +545,24 @@ def main():
 
         proj_dir = dirpath
         print(f"Scanning project: {proj_dir}")
+
+        # ----------------------------------------
+        # Hulud 1 & 2 behavioral detection
+        # ----------------------------------------
+        hulud_findings = detect_all_hulud(proj_dir)
+        for finding in hulud_findings:
+            results.append(
+                {
+                    "project": proj_dir,
+                    "package": finding["indicator"],
+                    "version": finding.get("path", ""),
+                    "compromised": True,
+                }
+            )
+            print(
+                f"\033[91mHULUD DETECTION: {finding['indicator']} → {finding.get('path','')} ({finding['description']})\033[0m"
+            )
+            total_warnings += 1
 
         for pkg, badvers in compromised.items():
             versions_set: Set[str] = set()
