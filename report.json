@@ -1,1 +1,1322 @@
-{}
+{
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/tests": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/libs/schema-db": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/libs/calculators": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/libs/calculators/company-car-entrepreneur": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/libs/calculators/shared/print": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/libs/calculators/maternity-leave": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/apps/playground": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/apps/web-ui": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/apps/mcp-server": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  },
+  "/Users/peter.siebold/Projects/calculon/evaluation.typsescript-express/apps/api": {
+    "chalk": [
+      {
+        "version": "2.4.2",
+        "compromised": false
+      },
+      {
+        "version": "4.1.2",
+        "compromised": false
+      }
+    ],
+    "color-convert": [
+      {
+        "version": "1.9.3",
+        "compromised": false
+      },
+      {
+        "version": "2.0.1",
+        "compromised": false
+      }
+    ],
+    "color-name": [
+      {
+        "version": "1.1.3",
+        "compromised": false
+      },
+      {
+        "version": "1.1.4",
+        "compromised": false
+      }
+    ],
+    "wrap-ansi": [
+      {
+        "version": "7.0.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.0",
+        "compromised": false
+      }
+    ],
+    "strip-ansi": [
+      {
+        "version": "6.0.1",
+        "compromised": false
+      },
+      {
+        "version": "7.1.2",
+        "compromised": false
+      }
+    ],
+    "is-arrayish": [
+      {
+        "version": "0.2.1",
+        "compromised": false
+      }
+    ],
+    "error-ex": [
+      {
+        "version": "1.3.4",
+        "compromised": false
+      }
+    ],
+    "ansi-regex": [
+      {
+        "version": "5.0.1",
+        "compromised": false
+      },
+      {
+        "version": "6.2.2",
+        "compromised": false
+      }
+    ],
+    "ansi-styles": [
+      {
+        "version": "3.2.1",
+        "compromised": false
+      },
+      {
+        "version": "4.3.0",
+        "compromised": false
+      },
+      {
+        "version": "6.2.3",
+        "compromised": false
+      }
+    ],
+    "supports-color": [
+      {
+        "version": "10.2.2",
+        "compromised": false
+      },
+      {
+        "version": "5.5.0",
+        "compromised": false
+      },
+      {
+        "version": "7.2.0",
+        "compromised": false
+      },
+      {
+        "version": "8.1.1",
+        "compromised": false
+      }
+    ],
+    "debug": [
+      {
+        "version": "3.2.7",
+        "compromised": false
+      },
+      {
+        "version": "4.1.12",
+        "compromised": false
+      },
+      {
+        "version": "4.4.3",
+        "compromised": false
+      }
+    ]
+  }
+}

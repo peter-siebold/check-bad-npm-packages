@@ -8,6 +8,7 @@ dependencies = ["pyyaml>=6.0"]
 
 [project.scripts]
 check-packages = "check_packages.cli:main"
+convert = "check_packages.convert:main"
 
 [tool.uv]
 package = true
